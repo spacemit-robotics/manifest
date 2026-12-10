@@ -51,20 +51,23 @@ mm
 | 分支 | 用途 |
 | --- | --- |
 | `main` | 默认分支，受保护；代码仓跟随 GitHub `main` 定期同步，作为项目基线。 |
-| `k1_customer_xxx` | 从 `main` 的固定提交分叉，维护客户定制。 |
-| `private` | 私有库源码维护或 manifest 内网清单；库源码仅内部保存，对外发布构建产物。 |
+| `k1_customer_xxx` | 从 `main` 的固定提交分叉；公共改动回流 GitHub，私有源码同步到 `private`。 |
+| `private` | 维护私有库源码，构建库产物并发布到 GitHub `main`；manifest 仓用于内网清单。 |
 | `dev_xxx` | 内部功能开发；稳定后选择可公开的提交，通过 GitHub PR 合入。 |
 
 ```mermaid
-flowchart LR
+flowchart TB
     GH["GitHub main"] -->|定期同步| MAIN["GitLab main（默认、受保护）"]
     MAIN -->|固定提交分叉| CUSTOMER["k1_customer_xxx"]
     MAIN --> PRIVATE["private（库源码）"]
     MAIN --> DEV["dev_xxx"]
-    PRIVATE -->|构建并对外发布| LIB["库产物"]
-    DEV -->|挑选可公开的稳定提交| CLEAN["GitHub feat/fix 分支"]
-    GH -->|从最新 main 新建干净分支| CLEAN
-    CLEAN -->|PR 审查与合并| GH
+    CUSTOMER -->|可公开发布的公共改动| PR["GitHub PR 分支"]
+    CUSTOMER -->|私有源码同步| PRIVATE
+    PRIVATE -->|构建库文件与公开头文件| LIB["二进制库 / 公开头文件"]
+    LIB -->|提交库产物发布 PR| PR
+    DEV -->|可公开的稳定改动| PR
+    GH -->|"明确缺陷修复 / 已验证功能<br/>可直接 PR"| PR
+    PR -->|PR 审查与合并| GH
 ```
 
 在需要修改的模块中，从已选定的 `main` 基线创建开发分支，例如：
@@ -74,8 +77,13 @@ cd "$SROBOTIS_ROOT/components/model_zoo/vad"
 git switch -c dev_xxx main
 ```
 
-客户项目只在发生定制的仓库中创建 `k1_customer_xxx`；通过客户 manifest 固定所有仓库的提交 SHA，未修改的仓库继续使用基线 SHA。定制变更和可复用修复按需通过内部 MR 评审，纳入对应客户或 `private` 分支。
+客户项目只在发生定制的仓库中创建 `k1_customer_xxx`，通过 manifest 固定各仓库的提交 SHA。客户改动按发布方式回流：
 
-对外 PR 一律从最新 GitHub `main` 新建干净的 `feat/*` 或 `fix/*` 分支，选择性 cherry-pick 经确认可公开的提交，并检查提交历史和最终 diff。客户和 `private` 分支的历史不直接推送到 GitHub。
+- **公共代码**：选择可公开、可复用且验证稳定的提交，通过 GitHub PR 合入 `main`。
+- **私有源码**：通过内部 MR 同步到 `private`，构建二进制库（如 `.so`、`.a`）和公开头文件，再通过产物发布 PR 合入 GitHub `main`。
 
-已确认属于公开代码的 bugfix，直接提交 GitHub PR；合入后再同步到内部 `main`，并按需回移到客户或 `private` 分支。
+库版本应对应内部源码 tag 或提交 SHA，便于定位发布来源。
+
+对外 PR 从最新 GitHub `main` 新建干净分支：公共代码只挑选可公开的提交，库发布只提交二进制库、公开头文件和版本信息。合入后再同步回内部 `main`。
+
+已确认且可公开的缺陷修复、验证完成的新功能，可以直接提交 GitHub PR；合入后再同步到内部 `main`，并按需回移到客户或 `private` 分支。
