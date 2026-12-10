@@ -1,42 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-    <remote name="origin"
-            fetch="../spacemit-robotics" />
-    <remote name="model-zoo"
-            fetch="../spacemit-com" />
-
-    <default remote="origin"
-             revision="main"
-             sync-j="4" />
-
-    <include name="component/core.xml" />
-    <include name="component/multimedia.xml" />
-    <include name="component/model_zoo.xml" />
-    <include name="component/ai-gateway.xml" />
-    <include name="component/agent_tools.xml" />
-    <include name="component/peripherals.xml" />
-    <include name="component/control.xml" />
-    <include name="component/perception.xml" />
-    <include name="component/simulation.xml" />
-    <include name="component/thirdparty.xml" />
-    <include name="component/realtime-link.xml" />
-
-    <include name="application/omni_agent.xml" />
-    <include name="application/humanoid.xml" />
-    <include name="application/reachy_mini.xml" />
-    <include name="application/rivision.xml" />
-    <include name="application/lerobot_app.xml" />
-    <include name="application/dice_arena.xml" />
-    <include name="application/linksee.xml" />
-    <include name="application/unitree-go2.xml" />
-    <include name="application/ai-cubpet.xml" />
-    <include name="application/uav.xml" />
-
-    <include name="ros2/control.xml" />
-    <include name="ros2/peripherals.xml" />
-    <include name="ros2/perception.xml" />
-    <include name="ros2/planning.xml" />
-    <include name="ros2/slam.xml" />
-    <include name="ros2/simulation.xml" />
-    <include name="ros2/tools.xml" />
+    <remote name="gitlab-public" fetch="ssh://git@gitlab.dc.com/robotics/" />
+    <project name="build.git" path="build" groups="default,core" remote="gitlab-public" revision="main" />
+    <project name="scripts.git" path="scripts" groups="default,core" remote="gitlab-public" revision="main" />
+    <project name="target.git" path="target" groups="default,core" remote="gitlab-public" revision="main" />
+    <project name="components/system.git" path="components/system" groups="default,core" remote="gitlab-public" revision="main" />
+    <project name="components/multimedia/audio.git" path="components/multimedia/audio" groups="default,multimedia" remote="gitlab-public" revision="main" />
+    <project name="components/multimedia/mpp.git" path="components/multimedia/mpp" remote="gitlab-public" revision="main" groups="default,multimedia" />
+    <project name="components/multimedia/audio_process.git" path="components/multimedia/audio_process" groups="default,multimedia" remote="gitlab-public" revision="main" />
+    <project name="components/model_zoo/asr.git" path="components/model_zoo/asr" remote="gitlab-public" groups="default,model_zoo,model_zoo_asr" revision="main" />
+    <project name="components/model_zoo/tts.git" path="components/model_zoo/tts" remote="gitlab-public" groups="default,model_zoo,model_zoo_tts" revision="main" />
+    <project name="components/model_zoo/vad.git" path="components/model_zoo/vad" remote="gitlab-public" groups="default,model_zoo,model_zoo_vad" revision="main" />
+    <project name="components/model_zoo/kws.git" path="components/model_zoo/kws" remote="gitlab-public" groups="default,model_zoo,model_zoo_kws" revision="main" />
+    <project name="components/model_zoo/llm.git" path="components/model_zoo/llm" remote="gitlab-public" groups="default,model_zoo,model_zoo_llm" revision="main" />
+    <project name="components/model_zoo/vlm.git" path="components/model_zoo/vlm" remote="gitlab-public" groups="default,model_zoo,model_zoo_vlm" revision="main" />
+    <project name="components/model_zoo/vision.git" path="components/model_zoo/vision" remote="gitlab-public" groups="default,model_zoo,model_zoo_vision" revision="main" />
+    <project name="components/model_zoo/rl.git" path="components/model_zoo/rl" remote="gitlab-public" groups="default,model_zoo,model_zoo_rl" revision="main" />
+    <project name="components/model_zoo/voiceprint.git" path="components/model_zoo/voiceprint" remote="gitlab-public" groups="default,model_zoo,model_zoo_voiceprint" revision="main" />
+    <project name="components/ai-gateway.git" path="components/ai-gateway" remote="gitlab-public" groups="default,ai-gateway" revision="main" />
+    <project name="components/agent_tools/mcp.git" path="components/agent_tools/mcp" groups="default,agent_tools" remote="gitlab-public" revision="main" />
+    <project name="components/agent_tools/mlink_device.git" path="components/agent_tools/mlink_device" groups="default,agent_tools" remote="gitlab-public" revision="main" />
+    <project name="components/agent_tools/mlink_gateway.git" path="components/agent_tools/mlink_gateway" groups="default,agent_tools" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/imu.git" path="components/peripherals/imu" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/key.git" path="components/peripherals/key" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/lidar.git" path="components/peripherals/lidar" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/light_sensor.git" path="components/peripherals/light_sensor" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/misc_io.git" path="components/peripherals/misc_io" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/motor.git" path="components/peripherals/motor" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/nfc.git" path="components/peripherals/nfc" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/rc_receiver.git" path="components/peripherals/rc_receiver" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/5g.git" path="components/peripherals/5g" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/led.git" path="components/peripherals/led" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/wifi.git" path="components/peripherals/wifi" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/peripherals/pm.git" path="components/peripherals/pm" groups="default,peripherals" remote="gitlab-public" revision="main" />
+    <project name="components/control/base.git" path="components/control/base" groups="default,control" remote="gitlab-public" revision="main" />
+    <project name="components/control/gimbal.git" path="components/control/gimbal" groups="default,control" remote="gitlab-public" revision="main" />
+    <project name="components/control/manipulation.git" path="components/control/manipulation" groups="default,control" remote="gitlab-public" revision="main" />
+    <project name="components/control/whole_body.git" path="components/control/whole_body" groups="default,control" remote="gitlab-public" revision="main" />
+    <project name="components/perception.git" path="components/perception" groups="default,perception" remote="gitlab-public" revision="main" />
+    <project name="components/simulation/mujoco.git" path="components/simulation/mujoco" groups="default,simulation" remote="gitlab-public" revision="main" />
+    <project name="components/thirdparty/lerobot.git" path="components/thirdparty/lerobot" clone-depth="1" groups="default,thirdparty" remote="gitlab-public" revision="main" />
+    <project name="components/thirdparty/pyagxarm.git" path="components/thirdparty/pyagxarm" groups="default,thirdparty" remote="gitlab-public" revision="main" />
+    <project name="components/realtime-link.git" path="components/realtime-link" groups="default,realtime-link" remote="gitlab-public" revision="main" />
+    <project name="application/native/omni_agent.git" path="application/native/omni_agent" groups="default,omni_agent" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_common.git" path="application/native/humanoid_common" groups="default,humanoid,humanoid_common" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_linglong.git" path="application/native/humanoid_linglong" groups="default,humanoid,humanoid_linglong" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_unitree_g1.git" path="application/native/humanoid_unitree_g1" groups="default,humanoid,humanoid_unitree_g1" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_unitree_go1.git" path="application/native/humanoid_unitree_go1" groups="default,humanoid,humanoid_unitree_go1" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_unitree_h1_2.git" path="application/native/humanoid_unitree_h1_2" groups="default,humanoid,humanoid_unitree_h1_2" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_unitree_r1.git" path="application/native/humanoid_unitree_r1" groups="default,humanoid,humanoid_unitree_r1" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_qinglong.git" path="application/native/humanoid_qinglong" groups="default,humanoid,humanoid_qinglong" remote="gitlab-public" revision="main" />
+    <project name="application/native/humanoid_tiangong.git" path="application/native/humanoid_tiangong" groups="default,humanoid,humanoid_tiangong" remote="gitlab-public" revision="main" />
+    <project name="application/native/reachy_mini.git" path="application/native/reachy_mini" groups="default,reachy_mini" remote="gitlab-public" revision="main" />
+    <project name="application/native/rivision.git" path="application/native/rivision" groups="default,rivision" remote="gitlab-public" revision="main" />
+    <project name="application/native/lerobot_app.git" path="application/native/lerobot_app" groups="default,lerobot_app" remote="gitlab-public" revision="main" />
+    <project name="application/native/dice_arena.git" path="application/native/dice_arena" groups="default,dice_arena" remote="gitlab-public" revision="main" />
+    <project name="application/ros2/linksee.git" path="application/ros2/linksee" groups="default,linksee" remote="gitlab-public" revision="main" />
+    <project name="application/ros2/unitree-go2.git" path="application/ros2/unitree-go2" groups="default,unitree-go2" remote="gitlab-public" revision="main" />
+    <project name="application/native/ai-cubpet.git" path="application/native/ai-cubpet" groups="default,ai-cubpet" remote="gitlab-public" revision="main" />
+    <project name="application/ros2/uav.git" path="application/ros2/uav" groups="default,uav" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/control/arm.git" path="middleware/ros2/control/arm" groups="default,ros2,ros2_control" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/control/base.git" path="middleware/ros2/control/base" groups="default,ros2,ros2_control" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/control/gimbal.git" path="middleware/ros2/control/gimbal" groups="default,ros2,ros2_control" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/control/humanoid.git" path="middleware/ros2/control/humanoid" groups="default,ros2,ros2_control" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/peripherals.git" path="middleware/ros2/peripherals" groups="default,ros2,ros2_peripherals" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/face_detection.git" path="middleware/ros2/perception/face_detection" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/human_detection.git" path="middleware/ros2/perception/human_detection" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/object_detection.git" path="middleware/ros2/perception/object_detection" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/person_detection.git" path="middleware/ros2/perception/person_detection" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/object_tracking.git" path="middleware/ros2/perception/object_tracking" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/person_follow.git" path="middleware/ros2/perception/person_follow" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/action_recognition.git" path="middleware/ros2/perception/action_recognition" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/body_pose.git" path="middleware/ros2/perception/body_pose" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/gesture_recognition.git" path="middleware/ros2/perception/gesture_recognition" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/yolo_general.git" path="middleware/ros2/perception/yolo_general" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/yolo_world.git" path="middleware/ros2/perception/yolo_world" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/semantic_seg.git" path="middleware/ros2/perception/semantic_seg" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/perception/instance_seg.git" path="middleware/ros2/perception/instance_seg" groups="default,ros2,ros2_perception" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/planning/moveit2.git" path="middleware/ros2/planning/moveit2" groups="default,ros2,ros2_planning" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/planning/nav2.git" path="middleware/ros2/planning/nav2" groups="default,ros2,ros2_planning" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/slam/cartographer_run.git" path="middleware/ros2/slam/cartographer_run" groups="default,ros2,ros2_slam" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/slam/orbslam3_run.git" path="middleware/ros2/slam/orbslam3_run" groups="default,ros2,ros2_slam" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/slam/rtabmap_run.git" path="middleware/ros2/slam/rtabmap_run" groups="default,ros2,ros2_slam" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/slam/slam_toolbox_run.git" path="middleware/ros2/slam/slam_toolbox_run" groups="default,ros2,ros2_slam" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/slam/spacemit-vslam.git" path="middleware/ros2/slam/spacemit-vslam" groups="default,ros2,ros2_slam" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/simulation.git" path="middleware/ros2/simulation" groups="default,ros2,ros2_simulation" remote="gitlab-public" revision="main" />
+    <project name="middleware/ros2/tools/visualization.git" path="middleware/ros2/tools/visualization" groups="default,ros2,ros2_tools" remote="gitlab-public" revision="main" />
 </manifest>
