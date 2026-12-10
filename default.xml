@@ -38,6 +38,10 @@
     <project name="components/control/manipulation.git" path="components/control/manipulation" groups="default,control" remote="gitlab-public" revision="main" />
     <project name="components/control/whole_body.git" path="components/control/whole_body" groups="default,control" remote="gitlab-public" revision="main" />
     <project name="components/perception.git" path="components/perception" groups="default,perception" remote="gitlab-public" revision="main" />
+    <project name="legacy/components/slam/spacemit_lslam.git" path="components/slam/spacemit_lslam" groups="default,slam" remote="gitlab-public" revision="main" />
+    <project name="legacy/components/slam/spacemit-lvislam.git" path="components/slam/spacemit-lvislam" groups="default,slam" remote="gitlab-public" revision="main" />
+    <project name="legacy/components/slam/spacemit_mapping.git" path="components/slam/spacemit_mapping" groups="default,slam" remote="gitlab-public" revision="main" />
+    <project name="legacy/components/slam/spacemit_vslam.git" path="components/slam/spacemit_vslam" groups="default,slam" remote="gitlab-public" revision="main" />
     <project name="components/simulation/mujoco.git" path="components/simulation/mujoco" groups="default,simulation" remote="gitlab-public" revision="main" />
     <project name="components/thirdparty/lerobot.git" path="components/thirdparty/lerobot" clone-depth="1" groups="default,thirdparty" remote="gitlab-public" revision="main" />
     <project name="components/thirdparty/pyagxarm.git" path="components/thirdparty/pyagxarm" groups="default,thirdparty" remote="gitlab-public" revision="main" />
