@@ -55,6 +55,9 @@ spacemit_robot
 │   │   └── vision
 │   ├── multimedia
 │   │   └── audio
+│   ├── slam
+│   │   ├── spacemit_mapping
+│   │   └── spacemit_vslam
 │   └── peripherals
 │       ├── imu
 │       ├── key

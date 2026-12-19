@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <project name="spacemit_vslam" path="components/slam/spacemit_vslam" groups="default,slam" />
+    <project name="spacemit_mapping" path="components/slam/spacemit_mapping" groups="default,slam" />
+</manifest>
