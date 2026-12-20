@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <project name="voice_kit" path="components/voice_kit" groups="default,voicekit" />
+</manifest>

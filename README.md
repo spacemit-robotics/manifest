@@ -49,10 +49,12 @@ spacemit_robot
 │   │   └── mcp
 │   ├── model_zoo
 │   │   ├── asr
+│   │   ├── intent
 │   │   ├── llm
 │   │   ├── tts
 │   │   ├── vad
 │   │   └── vision
+│   ├── voice_kit
 │   ├── multimedia
 │   │   └── audio
 │   ├── slam
