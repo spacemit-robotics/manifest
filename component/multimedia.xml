@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
     <remote name="spacemit-com-github" fetch="https://github.com/spacemit-com/" />
-    <project name="audio" path="components/multimedia/audio" groups="default,multimedia,voicekit" />
-    <project name="mpp" path="components/multimedia/mpp" remote="spacemit-com-github" revision="main" groups="default,multimedia" />
+    <project name="audio" path="components/multimedia/audio" groups="default,multimedia,voicekit,go2-agent" />
+    <project name="mpp" path="components/multimedia/mpp" remote="spacemit-com-github" revision="main" groups="default,multimedia,go2-agent">
+        <linkfile src="test/ros2_mpp_msgs" dest="middleware/ros2/mpp_msgs" />
+    </project>
     <project name="audio_process" path="components/multimedia/audio_process" groups="default,multimedia" />
 </manifest>

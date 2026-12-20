@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-    <project name="unitree-go2" path="application/ros2/unitree-go2" groups="default,unitree-go2" />
+    <project name="unitree-go2" path="application/ros2/unitree-go2" groups="default,unitree-go2,go2-agent" />
 </manifest>
