@@ -12,6 +12,7 @@
     <include name="component/core.xml" />
     <include name="component/multimedia.xml" />
     <include name="component/model_zoo.xml" />
+    <include name="component/voice_kit.xml" />
     <include name="component/ai-gateway.xml" />
     <include name="component/agent_tools.xml" />
     <include name="component/peripherals.xml" />
