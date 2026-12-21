@@ -4,4 +4,5 @@
     <project name="humanoid_linglong" path="application/native/humanoid_linglong" groups="default,humanoid,humanoid_linglong" />
     <project name="humanoid_unitree_g1" path="application/native/humanoid_unitree_g1" groups="default,humanoid,humanoid_unitree_g1" />
     <project name="humanoid_tiangong" path="application/native/humanoid_tiangong" groups="default,humanoid,humanoid_tiangong" />
+    <project name="ros2_humanoid" path="application/ros2/humanoid" groups="default,ros2,humanoid,ros2_control" />
 </manifest>
