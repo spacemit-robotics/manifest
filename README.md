@@ -69,7 +69,7 @@ mm
 
 ### Go2 语音交互整机
 
-在包含 Go2 Agent 的版本上，`go2-agent` 组一次检出构建工具、目标、运控、外设、VoiceKit、Omni Agent、Intent 和 MPP。MPP 提供相机的 ROS 消息定义，由 `linkfile` 映射到 `middleware/ros2/mpp_msgs`。导航和定位服务需另行提供。只使用原有运控时继续选 `unitree-go2`。
+`go2-agent` 组包含 Go2 运控、外设、VoiceKit、Omni Agent、Intent 和双目导航。导航入口在 `middleware/ros2/slam/spacemit-vslam`，包含相机、VSLAM、PCT 全局规划和 SCAN 局部规划。只使用运控时选 `unitree-go2`。
 
 ```bash
 repo init -u https://github.com/spacemit-robotics/manifest.git -b main -g go2-agent
@@ -79,8 +79,7 @@ lunch k3-com260-unitree-go2-agent
 m -j2
 ```
 
-首次构建会校验运控策略，并下载和校验 Go2 专用的 `laya-go2-pilot-q-v1`。独立使用 Intent 保留通用 Laya 默认值。`m` 不启动设备，安装后通过 `go2-agent check --prepare-audio` 单独准备语音资源。完整目标的配置、安装和验证见检出后的
-`application/ros2/unitree-go2/integrations/omni_agent/README.md`。
+首次构建校验运控策略和 Go2 专用的 `laya-go2-pilot-q-v1`。安装后用 `go2-agent check --prepare-audio` 准备语音资源。按需准备导航模型、设备标定和场地地图。编译和安装不会启动机器人或导航。详见 [Go2 Agent 使用指南](https://github.com/spacemit-robotics/unitree-go2/blob/main/docs/omni-agent.md)。
 
 默认工作区、`model_zoo` 和 `go2-agent` 组都将 Intent 检出到 `components/model_zoo/intent`。只需要 Intent 源码时可选 `model_zoo_intent` 组。
 
