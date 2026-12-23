@@ -67,15 +67,15 @@ mm
 
 安装 wheel 时，pip 还需从包源或本地缓存获取依赖。离线安装前请备齐依赖包。例如，Bianbu 4.0.8 的系统包 `httpcore 1.0.9` 要求 `h11 >= 0.16`。如果系统只有 `h11 0.14`，请在虚拟环境中安装新版 h11。
 
-### Go2 语音交互整机
+### Go2 整机
 
-`go2-agent` 组包含 Go2 运控、外设、VoiceKit、Omni Agent、Intent 和双目导航。导航入口在 `middleware/ros2/slam/spacemit-vslam`，包含相机、VSLAM、PCT 全局规划和 SCAN 局部规划。只使用运控时选 `unitree-go2`。
+`go2-agent` 组包含 Go2 运控、外设、VoiceKit、Omni Agent、Intent 和双目导航。导航入口在 `middleware/ros2/slam/spacemit-vslam`，包含相机、VSLAM、PCT 全局规划和 SCAN 局部规划。只使用运控时也用这个组和同一个构建目标。
 
 ```bash
 repo init -u https://github.com/spacemit-robotics/manifest.git -b main -g go2-agent
 repo sync -j4
 source build/envsetup.sh
-lunch k3-com260-unitree-go2-agent
+lunch k3-com260-unitree-go2
 m -j2
 ```
 
