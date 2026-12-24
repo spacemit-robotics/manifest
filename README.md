@@ -43,11 +43,11 @@ repo start robot-dev --all
 repo init -u https://github.com/spacemit-robotics/manifest.git -b main -g core,voicekit
 repo sync -j4
 source build/envsetup.sh
-lunch k3-com260-voicekit
-m -C
+cd components/voice_kit
+mm --with-deps
 ```
 
-在 K3 上构建后，可以直接运行 `output/staging/bin/voicekit-cli asr models` 检查可用预设。已有 SDK 工作区也可在 `components/voice_kit` 内用 `mm --with-deps` 构建。
+组件按包构建，无需执行 `lunch`。首次构建用 `--with-deps` 编译音频和语音模型组件，之后只改 VoiceKit 时用 `mm` 即可。在 K3 上构建后，可以在 SDK 根目录运行 `output/staging/bin/voicekit-cli asr models` 检查可用预设。
 
 ## Omni Agent 智能组件
 
