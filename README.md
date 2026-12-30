@@ -35,6 +35,20 @@ repo start robot-dev --all
 ```
 
 
+## Microchick 轮腿机器人
+
+默认工作区包含 Microchick。仅构建小鸡时，可在空目录同步 `core,microchick`。K1 MUSE Pi Pro 使用独立目标。
+
+```bash
+repo init -u https://github.com/spacemit-robotics/manifest.git -b main -g core,microchick
+repo sync -j4
+source build/envsetup.sh
+lunch k1-muse-pipro-microchick
+m
+```
+
+应用位于 `application/native/microchick`。首次构建需要联网获取模型和 Python 驱动。构建后在 K1 上运行 `output/rootfs/bin/microchick-check status`，按应用目录的 `docs/bringup.md` 完成本机标定。构建不会启动服务或使能电机。
+
 ## 按需同步语音组件
 
 在新的工作目录中选择 `core,voicekit` 可拉取构建工具、目标配置、VoiceKit、音频以及 ASR、TTS、VAD、KWS 和声纹。模型权重单独准备。完整的默认工作区也包含这些组件。
@@ -89,6 +103,8 @@ m -j2
 spacemit_robot
 .
 ├── application
+│   ├── native
+│   │   └── microchick
 │   └── ros2
 │       └── unitree-go2
 ├── build

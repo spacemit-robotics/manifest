@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <project name="microchick" path="application/native/microchick" groups="default,microchick" />
+</manifest>
