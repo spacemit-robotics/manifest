@@ -32,6 +32,7 @@
     <include name="application/linksee.xml" />
     <include name="application/unitree-go2.xml" />
     <include name="application/ai-cubpet.xml" />
+    <include name="application/microchick.xml" />
 
     <include name="ros2/control.xml" />
     <include name="ros2/peripherals.xml" />
